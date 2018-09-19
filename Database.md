@@ -6,7 +6,8 @@ We store all alerts and alert-updates as events from the DWD-API in `collection.
 
 Example `event`:
 ```
-{'areas': [{'name': 'Kreis Starnberg', 'warn_cell_id': '109188000'},
+{
+'areas': [{'name': 'Kreis Starnberg', 'warn_cell_id': '109188000'},
            {'name': 'Stadt Kempten (Allgäu)', 'warn_cell_id': '109763000'},
            {'name': 'Kreis Landsberg am Lech', 'warn_cell_id': '109181000'},
            {'name': 'Stadt Kaufbeuren', 'warn_cell_id': '109762000'}],
@@ -27,6 +28,16 @@ Example `event`:
  'severity': 'Moderate',
  'states': ['BY'],
  'status': 'Actual',
- 'urgency': 'Immediate'}
+ 'urgency': 'Immediate'
+ 'parameter': {
+     'Böen': '<65 [km/h]',
+     'Hagel': '2 [cm],
+   },
+ 'regions':[
+    ('Köln-Bonn', 0.8),
+    ('Süden', 0.3),
+  ],
+}
 
 ```
+Detailed information about [`regions`](https://github.com/wdr-data/unwetter/wiki/RegionAlgorithm)
