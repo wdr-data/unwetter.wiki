@@ -9,11 +9,9 @@ Since the new 'DWD-Gesetz' came out in 2017, DWD (German Weather Service) is for
 The api provides a zip file with all current alerts. In case we detect a new event or and update of an event, we update thus create a new event in our [database](https://github.com/wdr-data/unwetter/wiki/Database).
 
 ## API-Documentation:
+The APIs data format is based on **Common Alerting Protocol** (CAP). 
+
 **official** https://www.dwd.de/DE/leistungen/opendata/help/warnungen/cap_dwd_profile_de_pdf.pdf?__blob=publicationFile&v=2
 
 **diff_document** https://www.dwd.de/DE/leistungen/opendata/help/warnungen/cap_dwd_profile_changes_en_pdf.pdf?__blob=publicationFile&v=1
 This *diff document* contains more detailed information in particular to **AGS** ( Allgemeiner Gemeinde Schlüssel) which is an important part of the attribute `WARNCELLID`.
-
-The APIs data format is called **Common Alerting Protocol** (CAP). 
-
-
