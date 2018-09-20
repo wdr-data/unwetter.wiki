@@ -15,3 +15,6 @@ The APIs data format is based on **Common Alerting Protocol** (CAP).
 
 **diff_document** https://www.dwd.de/DE/leistungen/opendata/help/warnungen/cap_dwd_profile_changes_en_pdf.pdf?__blob=publicationFile&v=1
 This *diff document* contains more detailed information in particular to **AGS** ( Allgemeiner Gemeinde Schlüssel) which is an important part of the attribute `WARNCELLID`.
+
+## Warn_cell_id
+A complete list of all `WarncellIDs`: https://www.dwd.de/DE/leistungen/opendata/help/warnungen/cap_warncellids_csv.csv
