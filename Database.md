@@ -20,7 +20,7 @@ Example `event`:
  'headline': 'Amtliche WARNUNG vor DAUERREGEN',
  'id': '2.49.0.1.276.0.DWD.PVW.1535698560000.e9a39425-f400-43e3-b9fd-fd58806e9568.DEU',
  'instruction': None,
- 'msg_type': 'Alert',
+ 'msg_type': 'Update',
  'onset': datetime.datetime(2018, 8, 31, 8, 56, tzinfo=datetime.timezone(datetime.timedelta(seconds=7200), '+02:00')),
  'response_type': 'None',
  'sender': 'CAP@dwd.de',
@@ -34,8 +34,12 @@ Example `event`:
      'Hagel': '2 [cm],
    },
  'regions':[
-    ('Köln-Bonn', 0.8),
-    ('Süden', 0.3),
+    ['Köln-Bonn', 0.8],
+    ['Süden', 0.3],
+  ],
+ 'references':[
+     2.49.0.1.276.0.DWD.PVW.1509213460000.e9a39425-f400-43e3-b9fd-fd23906f2388.DEU,
+     2.49.0.1.276.0.DWD.PVW.1532398023700.e9a39425-f400-43e3-b9fd-fd58806e0938.DEU,
   ],
 }
 
