@@ -1,5 +1,5 @@
 ## Must read
-1. [Home](https://github.com/wdr-data/unwetter/wiki)
+1. [Introduction](https://github.com/wdr-data/unwetter/wiki/Introduction)
 
 ## Data
 1. [Datamodel](https://github.com/wdr-data/unwetter/wiki/Database)
