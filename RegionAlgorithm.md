@@ -11,27 +11,14 @@ Here has the algorithm to be written
 Regions are picked by an author with common knowledge. You'll find these collected in `config.regions.yml`. Following, we present an example of two regions:
 ```
 ---
-Ruhrgebiet:
+Sauerland:
+  grammar:
+    gender: das
+    genitive: Sauerlandes
   districts:
-    - Stadt Düsseldorf
-    - Kreis Mettmann
-    - Stadt Mülheim an der Ruhr
-    - Stadt Duisburg
-    - Stadt Oberhausen
-    - Stadt Bottrop
-    - Stadt Essen
-    - Stadt Gelsenkirchen
-    - Stadt Herne
-    - Stadt Bochum
-    - Ennepe-Ruhr-Kreis
-    - Stadt Wuppertal
-
-Köln-Bonn:
-  districts:
-    - Stadt Köln
-    - Rhein-Erft-Kreis
-    - Rhein-Sieg-Kreis
-    - Bundesstadt Bonn
-    - Rheinisch-Bergischer Kreis
+    - Kreis Soest
+    - Hochsauerlandkreis
+    - Märkischer Kreis
+    - Kreis Olpe
 
 ```
