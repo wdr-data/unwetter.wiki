@@ -2,11 +2,11 @@
 Since the new 'DWD-Gesetz' came out in 2017, DWD (German Weather Service) is required to provide a public API with all their current weather related information. For our project, we make use of the `alert-events`-API.
 
 ## API-Calls:
-**URL**: https://opendata.dwd.de/weather/alerts/cap/DISTRICT_DWD_STAT/
+**URL**: https://opendata.dwd.de/weather/alerts/cap/COMMUNEUNION_EVENT_STAT/Z_CAP_C_EDZW_LATEST_PVW_STATUS_PREMIUMEVENT_COMMUNEUNION_DE.zip
 
 **Frequency**: 1 api-call per minute
 
-The api provides a zip file with all current alerts. In case we detect a new event or an update of an event, we update our [database](https://github.com/wdr-data/unwetter/wiki/Database).
+All events are stored in our [database](https://github.com/wdr-data/unwetter/wiki/Database). Only when a new zip-file is uploaded, we unzip the new files and check for updates.
 
 ## API-Documentation:
 The APIs data format is based on **Common Alerting Protocol** (CAP). 
