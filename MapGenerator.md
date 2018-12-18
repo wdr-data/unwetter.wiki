@@ -4,15 +4,8 @@ In order to provide editors additional information about current events, we gene
 
 In the config file, you can choose a list of states which will be plotted in case of generating a map.
 
-Severity | Color
-Minor
-Moderate
-Severe
-Extreme
+The color scheme is strongly oriented on the DWD design and WDR corporate design.
 
-Background
-State
-
-To generate the map, we use [geojson-data](https://maps.dwd.de/geoserver/dwd/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=dwd%3AWarngebiete_Kreise&maxFeatures=50&outputFormat=application%2Fjson) provided by DWD [GeoServer](https://maps.dwd.de/geoserver/web/wicket/bookmarkable/org.geoserver.web.demo.MapPreviewPage?1).
+To generate the map, we use [geojson-data](https://maps.dwd.de/geoserver/dwd/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=dwd%3AWarngebiete_Kreise&maxFeatures=50&outputFormat=application%2Fjson) provided by DWD [GeoServer](https://maps.dwd.de/geoserver/web/wicket/bookmarkable/org.geoserver.web.demo.MapPreviewPage?1). Onto the state map we plot the current affected event area given by the `event['geometry']`. 
 
 
