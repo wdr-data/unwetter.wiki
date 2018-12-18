@@ -4,44 +4,103 @@ We use MongoDB as database. On this wiki site, you'll find information about the
 ## Data model for alert events
 We store all alerts and alert-updates as events from the DWD-API in `collection.unwetter.events`.
 
+
+
 Example `event`:
 ```
 {
-'areas': [{'name': 'Kreis Starnberg', 'warn_cell_id': '109188000'},
-           {'name': 'Stadt Kempten (Allgäu)', 'warn_cell_id': '109763000'},
-           {'name': 'Kreis Landsberg am Lech', 'warn_cell_id': '109181000'},
-           {'name': 'Stadt Kaufbeuren', 'warn_cell_id': '109762000'}],
- 'certainty': 'Likely',
- 'description': 'Es tritt Dauerregen auf. Dabei werden Niederschlagsmengen '
-                'zwischen 40 l/m² und 60 l/m² erwartet.',
- 'effective': datetime.datetime(2018, 8, 31, 8, 56, tzinfo=datetime.timezone(datetime.timedelta(seconds=7200), '+02:00')),
- 'event': 'DAUERREGEN',
- 'expires': datetime.datetime(2018, 9, 2, 0, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=7200), '+02:00')),
- 'headline': 'Amtliche WARNUNG vor DAUERREGEN',
- 'id': '2.49.0.1.276.0.DWD.PVW.1535698560000.e9a39425-f400-43e3-b9fd-fd58806e9568.DEU',
- 'instruction': None,
- 'msg_type': 'Update',
- 'onset': datetime.datetime(2018, 8, 31, 8, 56, tzinfo=datetime.timezone(datetime.timedelta(seconds=7200), '+02:00')),
- 'response_type': 'None',
- 'sender': 'CAP@dwd.de',
- 'sent': datetime.datetime(2018, 8, 31, 8, 56, tzinfo=datetime.timezone(datetime.timedelta(seconds=7200), '+02:00')),
- 'severity': 'Moderate',
- 'states': ['BY'],
- 'status': 'Actual',
- 'urgency': 'Immediate'
- 'parameter': {
-     'Böen': '<65 [km/h]',
-     'Hagel': '2 [cm],
-   },
- 'regions':[
-    ['Köln-Bonn', 0.8],
-    ['Süden', 0.3],
-  ],
- 'references':[
-     2.49.0.1.276.0.DWD.PVW.1509213460000.e9a39425-f400-43e3-b9fd-fd23906f2388.DEU,
-     2.49.0.1.276.0.DWD.PVW.1532398023700.e9a39425-f400-43e3-b9fd-fd58806e0938.DEU,
-  ],
+    "_id": {
+        "$oid": "5c175614794a30000429fcc1"
+    },
+    "id": "2.49.0.1.276.0.DWD.PVW.1545033240000.b2c23e3b-1cc9-4ba2-a252-a891fe71db62.DEU",
+    "sender": "CAP@dwd.de",
+    "sent": {
+        "$date": "2018-12-17T07:54:00.000Z"
+    },
+    "status": "Actual",
+    "msg_type": "Alert",
+    "event": "LEICHTER SCHNEEFALL",
+    "response_type": "None",
+    "urgency": "Immediate",
+    "severity": "Minor",
+    "certainty": "Likely",
+    "effective": {
+        "$date": "2018-12-17T07:54:00.000Z"
+    },
+    "onset": {
+        "$date": "2018-12-17T08:30:00.000Z"
+    },
+    "expires": {
+        "$date": "2018-12-17T11:00:00.000Z"
+    },
+    "headline": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
+    "description": "Es tritt im Warnzeitraum oberhalb 600 m leichter Schneefall mit Mengen um 2 cm auf. Die Schneefallgrenze steigt auf 800 Meter. Verbreitet wird es glatt.",
+    "instruction": null,
+    "parameters": {
+        "Schneefall": "~2 [cm]"
+    },
+    "areas": [
+        {
+            "name": "Stadt Bad Homburg v.d. Höhe",
+            "warn_cell_id": "806434001"
+        },
+        {
+            "name": "Gemeinde Glashütten",
+            "warn_cell_id": "806434003"
+        },
+...
+    ],
+    "geometry": [
+        {
+            "polygons": [
+                [
+                    [
+                        51.057301,
+                        7.971276
+                    ],
+...
+                    [
+                        51.043313,
+                        7.938009
+                    ],
+                    [
+                        51.057301,
+                        7.971276
+                    ],
+                    [
+                        51.057301,
+                        7.971276
+                    ]
+                ]
+            ],
+            "exclude_polygons": []
+        }
+    ],
+    "districts": [
+        {
+            "name": "Hochsauerlandkreis",
+            "warn_cell_id": "105958000"
+        },
+        {
+            "name": "Hochtaunuskreis",
+            "warn_cell_id": "106434000"
+        },
+        {
+            "name": "Kreis Marburg-Biedenkopf",
+            "warn_cell_id": "106534000"
+        },
+    ],
+    "states": [
+        "NW",
+        "HE"
+    ],
+    "regions": [
+        [
+            "Südwestfalen",
+            0.6
+        ]
+    ],
+    "has_changes": true
 }
-
 ```
 Detailed information about [`regions`](https://github.com/wdr-data/unwetter/wiki/RegionAlgorithm)
