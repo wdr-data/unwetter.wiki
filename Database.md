@@ -4,6 +4,15 @@ We use MongoDB as database. On this wiki site, you'll find information about the
 ## Data model for alert events
 We store all alerts and alert-updates as events from the DWD-API in `collection.unwetter.events`.
 
+`areas` - Since we use the API COMMUNEUNION level and not DISTRICT, the areas are affected local communities.
+
+`disctricts`, `states` - affected districts, given due to the `areas[-]['warn_cell_id']` code, where the last 8 digits are given by [_Amtlicher Gemeindeschlüssel_](https://de.wikipedia.org/wiki/Amtlicher_Gemeindeschl%C3%BCssel)
+
+[`regions`](https://github.com/wdr-data/unwetter/wiki/RegionAlgorithm) - rule based naming of regions by areas
+
+`geometry` - true affected areas, given as list of `polygons`, where each polygons can have several wholes. The are given as a list of `exclude_polygons`
+
+`has_changes` - Is `True` if changes in either `dates`, `districts`, `areas` occur
 
 
 Example `event`:
@@ -103,4 +112,3 @@ Example `event`:
     "has_changes": true
 }
 ```
-Detailed information about [`regions`](https://github.com/wdr-data/unwetter/wiki/RegionAlgorithm)
