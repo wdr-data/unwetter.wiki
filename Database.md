@@ -12,7 +12,9 @@ We store all alerts and alert-updates as events from the DWD-API in `collection.
 
 `geometry` - true affected areas, given as list of `polygons`, where each polygons can have several wholes. The are given as a list of `exclude_polygons`
 
-`has_changes` - Is `True` if changes in either `dates`, `districts`, `areas` occur
+`special_type`- Is either `UpdateAlert` or `None`
+
+`has_changes` - Is `True` if changes in one of the event-objects: `dates`, `districts`, `areas`, `severity`, `event` occur, related to the `config.yml` applied at the time of the event creation.
 
 
 Example `event`:
@@ -28,6 +30,7 @@ Example `event`:
     },
     "status": "Actual",
     "msg_type": "Alert",
+    "special_type": "None", 
     "event": "LEICHTER SCHNEEFALL",
     "response_type": "None",
     "urgency": "Immediate",
